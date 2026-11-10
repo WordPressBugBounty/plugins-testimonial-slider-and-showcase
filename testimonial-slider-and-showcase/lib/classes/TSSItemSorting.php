@@ -103,7 +103,7 @@ if ( ! class_exists( 'TSSItemSorting' ) ) {
 		 * @return void|bool
 		 */
 		public function update_menu_order() {
-			if (wp_verify_nonce(TSSPro()->getNonce(),TSSPro()->nonceText())){
+			if ( wp_verify_nonce( TSSPro()->getNonce(), TSSPro()->nonceText() ) && current_user_can( 'edit_others_pages' ) ) {
 				global $wpdb;
 				$data = ( ! empty( $_POST['post'] ) ? array_map( 'absint', $_POST['post'] ) : [] );
 				if ( ! is_array( $data ) ) {

@@ -26,6 +26,12 @@ if ( ! class_exists( 'TSSAjaxResponse' ) ) :
 		 * Shortcode List.
 		 */
 		public function shortCodeList() {
+			// Read-only list of shortcode posts; restrict to users who can edit
+			// content (blocks subscribers and other low-privilege accounts).
+			if ( ! current_user_can( 'edit_posts' ) ) {
+				wp_die( -1, 403 );
+			}
+
 			$html = null;
 			$scQ  = new WP_Query(
 				[

@@ -1078,6 +1078,32 @@ if ( ! class_exists( 'TSSProHelper' ) ) :
 		}
 
 
+		/**
+		 * Safely unserialize a style meta value.
+		 *
+		 * These style metas are always arrays of CSS values and must never
+		 * deserialize into an object. `allowed_classes => false` blocks PHP
+		 * object injection (a tampered `C:`/`O:` payload cannot instantiate a
+		 * class or run __wakeup/__destruct), and forcing the result to an array
+		 * keeps the renderer from fataling on a malformed/hostile value.
+		 *
+		 * @param mixed $value Raw meta value.
+		 * @return array
+		 */
+		private function tssStyleMeta( $value ) {
+			if ( is_array( $value ) ) {
+				return $value;
+			}
+			// Only attempt to decode a genuinely serialized array. This skips
+			// non-serialized strings (no spurious unserialize() notice) and also
+			// rejects `C:`-token payloads, which is_serialized() does not match.
+			if ( ! is_string( $value ) || ! is_serialized( $value, false ) ) {
+				return [];
+			}
+			$data = unserialize( $value, [ 'allowed_classes' => false ] );
+			return is_array( $data ) ? $data : [];
+		}
+
 		public function layoutStyle( $layoutID, $meta, $scId = null ) {
 			$css  = null;
 			$css .= "<style type='text/css' media='all'>";
@@ -1090,20 +1116,20 @@ if ( ! class_exists( 'TSSProHelper' ) ) :
 
 			// Variable
 			if ( $scId ) {
-				$colorSchema = ( ! empty( $meta['tss_color'][0] ) ? unserialize( $meta['tss_color'][0] ) : null );
-				$button      = ( ! empty( $meta['tss_button_style'][0] ) ? unserialize( $meta['tss_button_style'][0] ) : null );
-				$imgBorder   = ( ! empty( $meta['tss_image_border'][0] ) ? unserialize( $meta['tss_image_border'][0] ) : null );
+				$colorSchema = ( ! empty( $meta['tss_color'][0] ) ? $this->tssStyleMeta( $meta['tss_color'][0] ) : null );
+				$button      = ( ! empty( $meta['tss_button_style'][0] ) ? $this->tssStyleMeta( $meta['tss_button_style'][0] ) : null );
+				$imgBorder   = ( ! empty( $meta['tss_image_border'][0] ) ? $this->tssStyleMeta( $meta['tss_image_border'][0] ) : null );
 				$tooltipBg   = ( ! empty( $meta['tss_iso_counter_tooltip_bg_color'][0] ) ? esc_attr( $meta['tss_iso_counter_tooltip_bg_color'][0] ) : null );
 				$tooltipText = ( ! empty( $meta['tss_iso_counter_tooltip_text_color'][0] ) ? esc_attr( $meta['tss_iso_counter_tooltip_text_color'][0] ) : null );
 				$gutter      = ! empty( $meta['tss_gutter'][0] ) ? absint( $meta['tss_gutter'][0] ) : null;
-				$name        = ( ! empty( $meta['tss_author_name_style'][0] ) ? unserialize( $meta['tss_author_name_style'][0] ) : [] );
-				$author_bio  = ( ! empty( $meta['tss_author_bio_style'][0] ) ? unserialize( $meta['tss_author_bio_style'][0] ) : [] );
+				$name        = ( ! empty( $meta['tss_author_name_style'][0] ) ? $this->tssStyleMeta( $meta['tss_author_name_style'][0] ) : [] );
+				$author_bio  = ( ! empty( $meta['tss_author_bio_style'][0] ) ? $this->tssStyleMeta( $meta['tss_author_bio_style'][0] ) : [] );
 
-				$rating      = ( ! empty( $meta['tss_rating_style'][0] ) ? unserialize( $meta['tss_rating_style'][0] ) : [] );
-				$social      = ( ! empty( $meta['tss_social_style'][0] ) ? unserialize( $meta['tss_social_style'][0] ) : [] );
-				$testimonial = ( ! empty( $meta['tss_testimonial_style'][0] ) ? unserialize( $meta['tss_testimonial_style'][0] ) : [] );
-				$quote       = ( ! empty( $meta['tss_quote_style'][0] ) ? unserialize( $meta['tss_quote_style'][0] ) : [] );
-				$overlay     = ( ! empty( $meta['tss_overlay_style'][0] ) ? unserialize( $meta['tss_overlay_style'][0] ) : null );
+				$rating      = ( ! empty( $meta['tss_rating_style'][0] ) ? $this->tssStyleMeta( $meta['tss_rating_style'][0] ) : [] );
+				$social      = ( ! empty( $meta['tss_social_style'][0] ) ? $this->tssStyleMeta( $meta['tss_social_style'][0] ) : [] );
+				$testimonial = ( ! empty( $meta['tss_testimonial_style'][0] ) ? $this->tssStyleMeta( $meta['tss_testimonial_style'][0] ) : [] );
+				$quote       = ( ! empty( $meta['tss_quote_style'][0] ) ? $this->tssStyleMeta( $meta['tss_quote_style'][0] ) : [] );
+				$overlay     = ( ! empty( $meta['tss_overlay_style'][0] ) ? $this->tssStyleMeta( $meta['tss_overlay_style'][0] ) : null );
 			} else {
 				$colorSchema = ( ! empty( $meta['tss_color'] ) ? array_filter( $meta['tss_color'] ) : null );
 				$button      = ( ! empty( $meta['tss_button_style'] ) ? array_filter( $meta['tss_button_style'] ) : null );

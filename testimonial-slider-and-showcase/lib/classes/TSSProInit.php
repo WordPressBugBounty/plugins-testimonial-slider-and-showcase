@@ -20,6 +20,7 @@ if ( ! class_exists( 'TSSProInit' ) ) :
 		 */
 		public function __construct() {
 			add_action( 'init', [ __CLASS__, 'init' ], 1 );
+			add_action( 'init', [ $this, 'registerProtectedMeta' ], 20 );
 			add_action( 'admin_menu', [ $this, 'tss_menu_register' ], 99 );
 			add_action( 'admin_enqueue_scripts', [ $this, 'admin_enqueue_scripts' ] );
 			register_activation_hook( TSS_PLUGIN_ACTIVE_FILE_NAME, [ $this, 'activate' ] );
@@ -29,6 +30,38 @@ if ( ! class_exists( 'TSSProInit' ) ) :
 			add_filter( 'plugin_action_links_' . plugin_basename( TSS_PLUGIN_ACTIVE_FILE_NAME ), [ $this, 'rt_plugin_active_link_marketing' ] );
 			add_action( 'admin_init', [ $this, 'my_plugin_redirect' ] );
 			add_filter( 'wp_insert_post_data', [ $this, 'sanitize_title' ], 99, 1 );
+		}
+
+		/**
+		 * Gate the plugin's shortcode meta keys behind a capability.
+		 *
+		 * These tss_* keys are internal configuration/style values, never
+		 * user-supplied custom fields. Registering them with a restrictive
+		 * auth_callback stops low-privilege users (e.g. Contributors) from
+		 * writing them through core's add-meta / REST meta endpoints, which
+		 * otherwise accept any non-protected key on a post the user can edit.
+		 * It is registered for the whole 'post' object type (not just the
+		 * shortcode CPT) because the known abuse wrote these keys onto an
+		 * ordinary draft post. Legitimate saves use update_post_meta() and are
+		 * unaffected, since that path does not run the capability check.
+		 *
+		 * @return void
+		 */
+		public function registerProtectedMeta() {
+			$auth = static function () {
+				return current_user_can( 'edit_pages' );
+			};
+
+			foreach ( array_keys( TSSPro()->pfpScMetaFields() ) as $key ) {
+				register_meta(
+					'post',
+					$key,
+					[
+						'auth_callback' => $auth,
+						'show_in_rest'  => false,
+					]
+				);
+			}
 		}
 
 		/**

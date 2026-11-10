@@ -1,7 +1,7 @@
 === Testimonial - Testimonial Slider and Showcase Plugin ===
 Contributors: techlabpro1, mamunnu
 Donate link:
-Stable tag: 3.0.2
+Stable tag: 3.0.3
 Tags: testimonial, testimonial slider, testimonial showcase, customer review, star ratings
 Requires at least: 5.0
 Tested up to: 7.1
@@ -231,6 +231,12 @@ If you like The Post Grid Plugin, then consider checking out our other WordPress
 06. Styles
 
 == Changelog ==
+
+= 3.0.3 (November 10, 2026) =
+* Security: Fixed a PHP Object Injection vulnerability where saved shortcode style settings were unserialized without restriction.
+* Security: The testimonial shortcode now renders only its own shortcode post type.
+* Security: Added capability checks to the testimonial ordering and shortcode-list admin actions.
+
 
 = 3.0.2 (October 24, 2026) =
 * Fixed: Testimonial content length issue.

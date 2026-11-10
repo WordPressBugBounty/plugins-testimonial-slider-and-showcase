@@ -114,7 +114,7 @@ if ( ! class_exists( 'TSSProSC' ) ) :
 			);
 			$scID     = absint( $atts['id'] );
 
-			if ( $scID && ! is_null( get_post( $scID ) ) ) {
+			if ( $scID && get_post_type( $scID ) === TSSPro()->shortCodePT ) {
 				$scMeta        = get_post_meta( $scID );
 				$buildMetas    = $this->metas( $scMeta, $scID );
 				$arg['scMeta'] = $scMeta;
