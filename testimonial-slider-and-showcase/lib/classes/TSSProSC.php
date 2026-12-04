@@ -370,13 +370,9 @@ if ( ! class_exists( 'TSSProSC' ) ) :
 						}
 
 						if ( $testi_limit ) {
-							$row_content = apply_filters( 'the_content', get_the_content() );
-							$plain_text = wp_strip_all_tags( $row_content );
-							$limited_text = wp_trim_words( $plain_text, $testi_limit, '...' );
-							$arg['testimonial'] = '<p>' . $limited_text . '</p>' . $aHtml;
-
+							$arg['testimonial'] = TSSPro()->tssTrimWords( get_the_content(), $testi_limit, $aHtml );
 						} else {
-							$arg['testimonial'] = apply_filters( 'the_content', get_the_content() );
+							$arg['testimonial'] = TSSPro()->tssFormatContent( get_the_content() );
 						}
 
 						$arg['video_url'] = get_post_meta( $iID, 'tss_video', true );

@@ -1,7 +1,7 @@
 === Testimonial - Testimonial Slider and Showcase Plugin ===
 Contributors: techlabpro1, mamunnu
 Donate link:
-Stable tag: 3.0.3
+Stable tag: 3.0.4
 Tags: testimonial, testimonial slider, testimonial showcase, customer review, star ratings
 Requires at least: 5.0
 Tested up to: 7.1
@@ -231,6 +231,15 @@ If you like The Post Grid Plugin, then consider checking out our other WordPress
 06. Styles
 
 == Changelog ==
+
+= 3.0.4 (December 03, 2026) =
+* Fixed: Pages built with OptimizePress Builder and other page builders failing to load (out of memory) when they contained a testimonial shortcode or Elementor widget.
+* Fixed: Other plugins' content add-ons, such as share buttons, appearing inside every testimonial.
+* Fixed: Load More, AJAX pagination and the shortcode preview showing testimonial text without paragraphs.
+* Fixed: Testimonial limit counting letters instead of words on Load More pages and in the shortcode preview.
+* Fixed: Elementor Load More cutting testimonial text differently from the first page.
+* Added: rttss_testimonial_content filter for the testimonial text.
+
 
 = 3.0.3 (November 10, 2026) =
 * Security: Fixed a PHP Object Injection vulnerability where saved shortcode style settings were unserialized without restriction.

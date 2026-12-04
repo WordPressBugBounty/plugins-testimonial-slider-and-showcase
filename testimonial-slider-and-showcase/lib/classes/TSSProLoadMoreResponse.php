@@ -268,10 +268,10 @@ if ( ! class_exists( 'TSSProLoadMoreResponse' ) ) :
 								$aHtml = "<a class='rt-read-more' href='" . esc_url( $arg['pLink'] ) . "'>{$arg['read_more']}</a>";
 							}
 
-							$arg['testimonial'] = get_the_content();
-
 							if ( $testi_limit ) {
-								$arg['testimonial'] = TSSPro()->strip_tags_content( get_the_content(), $testi_limit, $aHtml );
+								$arg['testimonial'] = TSSPro()->tssTrimWords( get_the_content(), $testi_limit, $aHtml );
+							} else {
+								$arg['testimonial'] = TSSPro()->tssFormatContent( get_the_content() );
 							}
 
 							if ( $isIsotope ) {
@@ -556,10 +556,10 @@ if ( ! class_exists( 'TSSProLoadMoreResponse' ) ) :
 						$aHtml = "<a class='rt-read-more' href='" . esc_url( $arg['pLink'] ) . "'>{$arg['read_more']}</a>";
 					}
 
-					$arg['testimonial'] = get_the_content();
-
 					if ( $testi_limit ) {
-						$arg['testimonial'] = TSSPro()->strip_tags_content( get_the_content(), $testi_limit, $aHtml );
+						$arg['testimonial'] = TSSPro()->tssWordLimit( $testi_limit, $aHtml );
+					} else {
+						$arg['testimonial'] = TSSPro()->tssFormatContent( get_the_content() );
 					}
 
 					if ( $isIsotope ) {

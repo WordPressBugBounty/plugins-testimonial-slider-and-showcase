@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-10 05:56+0000\n"
+"POT-Creation-Date: 2026-12-03 06:46+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -151,15 +151,15 @@ msgstr ""
 msgid "Security Error !!"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSPreview.php:174, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProLoadMoreResponse.php:170, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProLoadMoreResponse.php:483, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:559, ../dist/testimonial-slider-and-showcase/lib/templates/layouts/carousel1.php:102, ../dist/testimonial-slider-and-showcase/lib/templates/layouts/carousel3.php:92, ../dist/testimonial-slider-and-showcase/lib/templates/layouts/layout1.php:75, ../dist/testimonial-slider-and-showcase/lib/templates/layouts/layout2.php:42, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/renders/TSSElementorRender.php:537, ../lib/classes/TSSPreview.php:174, ../lib/classes/TSSProLoadMoreResponse.php:170, ../lib/classes/TSSProLoadMoreResponse.php:483, ../lib/classes/TSSProSC.php:559, ../lib/templates/layouts/carousel1.php:102, ../lib/templates/layouts/carousel3.php:92, ../lib/templates/layouts/layout1.php:75, ../lib/templates/layouts/layout2.php:42, ../lib/elementor/elements/renders/TSSElementorRender.php:537
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSPreview.php:174, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProLoadMoreResponse.php:170, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProLoadMoreResponse.php:483, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:559, ../dist/testimonial-slider-and-showcase/lib/templates/layouts/carousel1.php:102, ../dist/testimonial-slider-and-showcase/lib/templates/layouts/carousel3.php:92, ../dist/testimonial-slider-and-showcase/lib/templates/layouts/layout1.php:75, ../dist/testimonial-slider-and-showcase/lib/templates/layouts/layout2.php:42, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/renders/TSSElementorRender.php:537, ../lib/classes/TSSPreview.php:174, ../lib/classes/TSSProLoadMoreResponse.php:170, ../lib/classes/TSSProLoadMoreResponse.php:483, ../lib/classes/TSSProSC.php:555, ../lib/templates/layouts/carousel1.php:102, ../lib/templates/layouts/carousel3.php:92, ../lib/templates/layouts/layout1.php:75, ../lib/templates/layouts/layout2.php:42, ../lib/elementor/elements/renders/TSSElementorRender.php:537
 msgid "Read more"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSPreview.php:240, ../dist/testimonial-slider-and-showcase/lib/classes/TSSPreview.php:452, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:205, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:489, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/renders/TSSElementorRender.php:195, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/renders/TSSElementorRender.php:472, ../lib/classes/TSSPreview.php:240, ../lib/classes/TSSPreview.php:452, ../lib/classes/TSSProSC.php:205, ../lib/classes/TSSProSC.php:489, ../lib/elementor/elements/renders/TSSElementorRender.php:195, ../lib/elementor/elements/renders/TSSElementorRender.php:472
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSPreview.php:240, ../dist/testimonial-slider-and-showcase/lib/classes/TSSPreview.php:452, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:205, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:489, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/renders/TSSElementorRender.php:195, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/renders/TSSElementorRender.php:472, ../lib/classes/TSSPreview.php:240, ../lib/classes/TSSPreview.php:452, ../lib/classes/TSSProSC.php:205, ../lib/classes/TSSProSC.php:485, ../lib/elementor/elements/renders/TSSElementorRender.php:195, ../lib/elementor/elements/renders/TSSElementorRender.php:472
 msgid "Loading ..."
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSPreview.php:423, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:440, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/renders/TSSElementorRender.php:427, ../lib/classes/TSSPreview.php:423, ../lib/classes/TSSProSC.php:440, ../lib/elementor/elements/renders/TSSElementorRender.php:427
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSPreview.php:423, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:440, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/renders/TSSElementorRender.php:427, ../lib/classes/TSSPreview.php:423, ../lib/classes/TSSProSC.php:436, ../lib/elementor/elements/renders/TSSElementorRender.php:427
 msgid "No testimonial found"
 msgstr ""
 
@@ -171,11 +171,11 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSPreview.php:450, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:488, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/renders/TSSElementorRender.php:471, ../lib/classes/TSSPreview.php:450, ../lib/classes/TSSProSC.php:488, ../lib/elementor/elements/renders/TSSElementorRender.php:471
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSPreview.php:450, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:488, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/renders/TSSElementorRender.php:471, ../lib/classes/TSSPreview.php:450, ../lib/classes/TSSProSC.php:484, ../lib/elementor/elements/renders/TSSElementorRender.php:471
 msgid "No More Post to load"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSPreview.php:451, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:561, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/renders/TSSElementorRender.php:538, ../lib/classes/TSSPreview.php:451, ../lib/classes/TSSProSC.php:561, ../lib/elementor/elements/renders/TSSElementorRender.php:538
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSPreview.php:451, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:561, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/renders/TSSElementorRender.php:538, ../lib/classes/TSSPreview.php:451, ../lib/classes/TSSProSC.php:557, ../lib/elementor/elements/renders/TSSElementorRender.php:538
 msgid "Load More"
 msgstr ""
 
@@ -199,139 +199,139 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:360, ../lib/classes/TSSProHelper.php:360
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:360, ../lib/classes/TSSProHelper.php:432
 msgid "Show All"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:500, ../lib/classes/TSSProHelper.php:500
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:500, ../lib/classes/TSSProHelper.php:572
 msgid "&laquo;"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:501, ../lib/classes/TSSProHelper.php:501
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:501, ../lib/classes/TSSProHelper.php:573
 msgid "&raquo;"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:710, ../lib/classes/TSSProHelper.php:710
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:710, ../lib/classes/TSSProHelper.php:782
 msgid "Custom image size"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1562, ../lib/classes/TSSProHelper.php:1562
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1562, ../lib/classes/TSSProHelper.php:1634
 msgid "Share on facebook"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1568, ../lib/classes/TSSProHelper.php:1568
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1568, ../lib/classes/TSSProHelper.php:1640
 msgid "Share on twitter"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1574, ../lib/classes/TSSProHelper.php:1574
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1574, ../lib/classes/TSSProHelper.php:1646
 msgid "Share on linkedin"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1580, ../lib/classes/TSSProHelper.php:1580
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1580, ../lib/classes/TSSProHelper.php:1652
 msgid "Share on pinterest"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1588, ../lib/classes/TSSProHelper.php:1588
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1588, ../lib/classes/TSSProHelper.php:1660
 msgid "Share on Email"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1598, ../lib/classes/TSSProHelper.php:1598
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1598, ../lib/classes/TSSProHelper.php:1670
 msgid "Share on: "
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1620, ../lib/classes/TSSProHelper.php:1620
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1620, ../lib/classes/TSSProHelper.php:1692
 msgid "Follow us:"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1633, ../lib/classes/TSSProHelper.php:1633
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1633, ../lib/classes/TSSProHelper.php:1705
 msgid "Layout 1"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1637, ../lib/classes/TSSProHelper.php:1637
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1637, ../lib/classes/TSSProHelper.php:1709
 msgid "Layout 2"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1649, ../lib/classes/TSSProHelper.php:1649
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1649, ../lib/classes/TSSProHelper.php:1721
 msgid "Carousel 1"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1653, ../lib/classes/TSSProHelper.php:1653
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1653, ../lib/classes/TSSProHelper.php:1725
 msgid "Carousel 3"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1664, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:713, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:721, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:819, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/sections/TSSElementorStyleSections.php:254, ../lib/classes/TSSProHelper.php:1664, ../lib/classes/TSSProOptions.php:713, ../lib/classes/TSSProOptions.php:721, ../lib/classes/TSSProOptions.php:819, ../lib/elementor/elements/sections/TSSElementorStyleSections.php:254
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1664, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:713, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:721, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:819, ../dist/testimonial-slider-and-showcase/lib/elementor/elements/sections/TSSElementorStyleSections.php:254, ../lib/classes/TSSProHelper.php:1736, ../lib/classes/TSSProOptions.php:713, ../lib/classes/TSSProOptions.php:721, ../lib/classes/TSSProOptions.php:819, ../lib/elementor/elements/sections/TSSElementorStyleSections.php:254
 msgid "Normal"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1665, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:722, ../lib/classes/TSSProHelper.php:1665, ../lib/classes/TSSProOptions.php:722
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1665, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:722, ../lib/classes/TSSProHelper.php:1737, ../lib/classes/TSSProOptions.php:722
 msgid "Circle"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1666, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:723, ../lib/classes/TSSProHelper.php:1666, ../lib/classes/TSSProOptions.php:723
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1666, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:723, ../lib/classes/TSSProHelper.php:1738, ../lib/classes/TSSProOptions.php:723
 msgid "Square"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1733, ../lib/classes/TSSProHelper.php:1733
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1733, ../lib/classes/TSSProHelper.php:1805
 msgid "No testimonials found"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1745, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:740, ../lib/classes/TSSProHelper.php:1745, ../lib/classes/TSSProOptions.php:740
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1745, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:740, ../lib/classes/TSSProHelper.php:1817, ../lib/classes/TSSProOptions.php:740
 msgid "Menu Order"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1746, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:76, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:741, ../lib/classes/TSSProHelper.php:1746, ../lib/classes/TSSProOptions.php:76, ../lib/classes/TSSProOptions.php:741
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1746, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:76, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:741, ../lib/classes/TSSProHelper.php:1818, ../lib/classes/TSSProOptions.php:76, ../lib/classes/TSSProOptions.php:741
 msgid "Name"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1747, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:742, ../lib/classes/TSSProHelper.php:1747, ../lib/classes/TSSProOptions.php:742
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1747, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:742, ../lib/classes/TSSProHelper.php:1819, ../lib/classes/TSSProOptions.php:742
 msgid "ID"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1748, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:743, ../lib/classes/TSSProHelper.php:1748, ../lib/classes/TSSProOptions.php:743
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1748, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:743, ../lib/classes/TSSProHelper.php:1820, ../lib/classes/TSSProOptions.php:743
 msgid "Date"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1752, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:747, ../lib/classes/TSSProHelper.php:1752, ../lib/classes/TSSProOptions.php:747
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1752, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:747, ../lib/classes/TSSProHelper.php:1824, ../lib/classes/TSSProOptions.php:747
 msgid "Random"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1763, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:755, ../lib/classes/TSSProHelper.php:1763, ../lib/classes/TSSProOptions.php:755
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1763, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:755, ../lib/classes/TSSProHelper.php:1835, ../lib/classes/TSSProOptions.php:755
 msgid "Ascending"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1764, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:756, ../lib/classes/TSSProHelper.php:1764, ../lib/classes/TSSProOptions.php:756
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1764, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:756, ../lib/classes/TSSProHelper.php:1836, ../lib/classes/TSSProOptions.php:756
 msgid "Descending"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1770, ../lib/classes/TSSProHelper.php:1770
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1770, ../lib/classes/TSSProHelper.php:1842
 msgid "8 Seconds"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1771, ../lib/classes/TSSProHelper.php:1771
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1771, ../lib/classes/TSSProHelper.php:1843
 msgid "7 Seconds"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1772, ../lib/classes/TSSProHelper.php:1772
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1772, ../lib/classes/TSSProHelper.php:1844
 msgid "6 Seconds"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1773, ../lib/classes/TSSProHelper.php:1773
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1773, ../lib/classes/TSSProHelper.php:1845
 msgid "5 Seconds"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1774, ../lib/classes/TSSProHelper.php:1774
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1774, ../lib/classes/TSSProHelper.php:1846
 msgid "4 Seconds"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1775, ../lib/classes/TSSProHelper.php:1775
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1775, ../lib/classes/TSSProHelper.php:1847
 msgid "3 Seconds"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1776, ../lib/classes/TSSProHelper.php:1776
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1776, ../lib/classes/TSSProHelper.php:1848
 msgid "2 Seconds"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1777, ../lib/classes/TSSProHelper.php:1777
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProHelper.php:1777, ../lib/classes/TSSProHelper.php:1849
 msgid "1 Second"
 msgstr ""
 
@@ -619,7 +619,7 @@ msgstr ""
 msgid "Average Rating text"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:377, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:560, ../lib/classes/TSSProOptions.php:377, ../lib/classes/TSSProSC.php:560
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProOptions.php:377, ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:560, ../lib/classes/TSSProOptions.php:377, ../lib/classes/TSSProSC.php:556
 msgid "Average Rating"
 msgstr ""
 
@@ -1123,7 +1123,7 @@ msgstr ""
 msgid "Testimonial's Information"
 msgstr ""
 
-#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:534, ../lib/classes/TSSProSC.php:534
+#: ../dist/testimonial-slider-and-showcase/lib/classes/TSSProSC.php:534, ../lib/classes/TSSProSC.php:530
 msgid "No shortCode found"
 msgstr ""
 

@@ -291,6 +291,78 @@ if ( ! class_exists( 'TSSProHelper' ) ) :
 			return $rtResize->process( $url, $width, $height, $crop, $single, $upscale );
 		}
 
+		/**
+		 * A testimonial's text, formatted for display: paragraphs, typography,
+		 * smilies and shortcodes, the formatters core itself attaches to the_content.
+		 *
+		 * Never run apply_filters( 'the_content' ) here. 2.3.18 - 3.0.3 did, and
+		 * that re-entered every plugin hooked on it from inside our own loop:
+		 * a page builder that draws the viewed page from that filter (OptimizePress)
+		 * drew the whole page again - this grid included - for every card, until
+		 * PHP ran out of memory; share bars and other content add-ons were added
+		 * to every card. Callers wanting more can use 'rttss_testimonial_content'.
+		 *
+		 * @param string $content Raw testimonial post content.
+		 * @return string
+		 */
+		public function tssFormatContent( $content ) {
+			global $wp_embed;
+
+			// Core's own the_content formatters, in core's order (default-filters.php,
+			// class-wp-embed.php), so the text reads exactly as it did through the filter.
+			if ( $wp_embed instanceof WP_Embed ) {
+				$content = $wp_embed->run_shortcode( $content );
+				$content = $wp_embed->autoembed( $content );
+			}
+
+			$has_blocks = has_blocks( $content );
+
+			if ( $has_blocks ) {
+				$content = do_blocks( $content );
+			}
+
+			$content = wptexturize( $content );
+
+			if ( ! $has_blocks ) {
+				$content = wpautop( $content );
+			}
+
+			$content = shortcode_unautop( $content );
+
+			if ( function_exists( 'wp_replace_insecure_home_url' ) ) {
+				$content = wp_replace_insecure_home_url( $content );
+			}
+
+			$content = capital_P_dangit( $content );
+			$content = do_shortcode( $content );
+
+			if ( function_exists( 'wp_filter_content_tags' ) ) {
+				$content = wp_filter_content_tags( $content, 'the_content' );
+			}
+
+			$content = convert_smilies( $content );
+
+			return apply_filters( 'rttss_testimonial_content', $content );
+		}
+
+		/**
+		 * A shortcode testimonial cut to $limit words, plus the read-more link.
+		 *
+		 * The shortcode's limit counts words (since 2.4.0). Its first page, its
+		 * load-more/AJAX pages and the admin preview all trim here, so they agree.
+		 * Elementor's limit counts letters instead - see tssWordLimit().
+		 *
+		 * @param string $content Raw testimonial post content.
+		 * @param int    $limit   Number of words.
+		 * @param string $link    Read-more link HTML, or empty.
+		 * @return string
+		 */
+		public function tssTrimWords( $content, $limit, $link = '' ) {
+			$text = wp_trim_words( wp_strip_all_tags( $this->tssFormatContent( $content ) ), $limit, '...' );
+
+			return '<p>' . $text . '</p>' . $link;
+		}
+
 		public function strip_tags_content( $text, $limit = 0, $link = '' ) {
 			$text = preg_replace( '@<(\w+)\b.*?>.*?</\1>@si', '', $text );
 			$text = esc_html( $text );
