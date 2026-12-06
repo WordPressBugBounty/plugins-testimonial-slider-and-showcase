@@ -1,7 +1,7 @@
 === Testimonial - Testimonial Slider and Showcase Plugin ===
 Contributors: techlabpro1, mamunnu
 Donate link:
-Stable tag: 3.0.4
+Stable tag: 3.0.5
 Tags: testimonial, testimonial slider, testimonial showcase, customer review, star ratings
 Requires at least: 5.0
 Tested up to: 7.1
@@ -231,6 +231,9 @@ If you like The Post Grid Plugin, then consider checking out our other WordPress
 06. Styles
 
 == Changelog ==
+
+= 3.0.5 (December 06, 2026) =
+* Security: Fixed a stored Cross-Site Scripting (XSS) vulnerability where markup placed in a submitted testimonial's text could run as script in a visitor's browser on Load More, AJAX pagination and the Isotope filter counter.
 
 = 3.0.4 (December 03, 2026) =
 * Fixed: Pages built with OptimizePress Builder and other page builders failing to load (out of memory) when they contained a testimonial shortcode or Elementor widget.

@@ -12,18 +12,21 @@
 		preFunction();
 		$(document)
 			.on('mouseover', '.tss-isotope-button-wrapper.tooltip-active .rt-iso-button', function () {
+				// A filter pill forged inside a testimonial body is not a real control
+				// (see tssIsStoredContent): hovering it must not build a tooltip.
+				if (tssIsStoredContent(this)) {
+					return;
+				}
+
 				var self = $(this),
 					count = self.attr('data-filter-counter'),
 					id = self.parents('.tss-wrapper').attr('id');
-				$tooltip =
-					'<div class="tss-tooltip" id="tss-tooltip-' +
-					id +
-					'">' +
-					'<div class="tss-tooltip-content">' +
-					count +
-					'</div>' +
-					'<div class="tss-tooltip-bottom"></div>' +
-					'</div>';
+				// Build the tooltip as DOM and set the count as text: data-filter-counter
+				// must never be parsed as HTML (a stored body can forge this pill).
+				$tooltip = $('<div class="tss-tooltip" />')
+					.attr('id', 'tss-tooltip-' + id)
+					.append($('<div class="tss-tooltip-content" />').text(count))
+					.append('<div class="tss-tooltip-bottom"></div>');
 				$('body').append($tooltip);
 				var $tooltip = $('body > .tss-tooltip');
 				var tHeight = $tooltip.outerHeight();
@@ -77,8 +80,28 @@
 	 * by the time a label is needed the original wording may already be gone. The
 	 * text is a translated, user-settable string — it cannot be reconstructed.
 	 */
+	/**
+	 * True when an element sits inside a testimonial body rather than in the
+	 * plugin's own control chrome.
+	 *
+	 * A submitted testimonial is stored through wp_kses_post(), which keeps
+	 * <div>/<span>, their class and data-* attributes. A stored body can therefore
+	 * forge the filter bar (.tss-isotope-button-wrapper .rt-iso-button) or the Load
+	 * More button (.tss-load-more .rt-button) and smuggle a data-base-text of its
+	 * own. Every renderer (TSSProSC, TSSElementorRender, TSSPreview) prints the real
+	 * controls OUTSIDE the testimonial text and the text itself inside .item-content,
+	 * so any "control" under .item-content is attacker-supplied and must be ignored.
+	 */
+	function tssIsStoredContent(el) {
+		return $(el).closest('.item-content').length > 0;
+	}
+
 	function tssCacheLoadMoreLabel() {
 		$('.tss-load-more .rt-button').each(function () {
+			if (tssIsStoredContent(this)) {
+				return;
+			}
+
 			var button = $(this),
 				cached = button.attr('data-base-text');
 
@@ -759,7 +782,12 @@
 	 * showing still offered "Load More (9)" — and it read the same on every tab.
 	 */
 	function tssRelabelLoadMore(container) {
-		var button = container.find('.tss-load-more .rt-button').first();
+		// Only the renderer's own Load More button, never one a testimonial body
+		// forged inside .item-content (see tssIsStoredContent). Scoping the source
+		// here keeps data-base-text trusted no matter what stored markup is present.
+		var button = container.find('.tss-load-more .rt-button').not(function () {
+			return tssIsStoredContent(this);
+		}).first();
 
 		if (!button.length) {
 			return;
@@ -790,10 +818,14 @@
 			parseInt(button.attr('data-found-posts'), 10) -
 			parseInt(button.attr('data-posts-per-page'), 10) * parseInt(button.attr('data-paged'), 10);
 
+		// The label and the "no more" text are plain, translatable strings; the only
+		// markup here is the count wrapper, which we build as a real element. Never
+		// feed data-base-text / data-no-more-post-text to .html(): a stored body
+		// could put <img onerror=...> in there and .html() would execute it.
 		if (remaining > 0) {
-			button.html(base + ' <span>(' + remaining + ')</span>');
+			button.text(base + ' ').append($('<span />').text('(' + remaining + ')'));
 		} else {
-			button.html(button.data('no-more-post-text'));
+			button.text(button.data('no-more-post-text'));
 		}
 	}
 
@@ -1047,6 +1079,12 @@
 	// the browser drives. Where it is not, the tab still changes what "load more"
 	// means, so relabel it and pull in whatever the category is missing.
 	$(document).on('click', '.tss-isotope-button-wrapper .rt-iso-button', function () {
+		// A filter pill forged inside a testimonial body is not a real control: it
+		// must not drive server filtering or relabel the Load More button.
+		if (tssIsStoredContent(this)) {
+			return;
+		}
+
 		var container = $(this).closest('.tss-wrapper'),
 			filter = $(this).attr('data-filter'),
 			term = 0;
@@ -1099,6 +1137,12 @@
 	}
 
 	function loadMoreButton($this, $isotope, container, layout, IsoButton) {
+		// A Load More button forged inside a testimonial body is not a real control
+		// (see tssIsStoredContent): clicking it must neither relabel nor fire a request.
+		if (tssIsStoredContent($this)) {
+			return;
+		}
+
 		// The label and its remaining-count are owned by tssRelabelLoadMore().
 		var loadingText = $this.data('loading-text'),
 			scID = $this.attr('data-sc-id'),
@@ -1138,7 +1182,9 @@
 			url: tss.ajaxurl,
 			data: data,
 			beforeSend: function () {
-				$this.html('<span class="more-loading">' + loadingText + '</span>');
+				// Build the loading indicator as text: loadingText is the button's own
+				// data-loading-text and must never be parsed as HTML.
+				$this.empty().append($('<span class="more-loading" />').text(loadingText));
 			},
 			success: function (data) {
 				if (!data.error) {
@@ -1331,6 +1377,12 @@
 	function ajaxPagination(container, isotopeM) {
 		container.find('.tss-pagination.tss-ajax ul li').on('click', 'a', function (e) {
 			e.preventDefault();
+
+			// Ignore a pager forged inside a testimonial body (see tssIsStoredContent).
+			if (tssIsStoredContent(this)) {
+				return;
+			}
+
 			var data,
 				$this = $(this),
 				target = $this.parents('li'),
@@ -1344,7 +1396,9 @@
 			activeLi.html(replaced);
 			parent.find('li').removeClass('active');
 			target.addClass('active');
-			target.html('<span>' + paged + '</span>');
+			// Build the page-number cell as text: paged is from the clicked anchor's
+			// data-paged and must never be parsed as HTML.
+			target.empty().append($('<span />').text(paged));
 
 			data = 'scID=' + scID + '&paged=' + paged;
 
