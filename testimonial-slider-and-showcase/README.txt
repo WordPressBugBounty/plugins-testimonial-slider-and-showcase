@@ -1,10 +1,10 @@
 === Testimonial - Testimonial Slider and Showcase Plugin ===
 Contributors: techlabpro1, mamunnu
 Donate link:
-Stable tag: 3.0.5
+Stable tag: 3.0.6
 Tags: testimonial, testimonial slider, testimonial showcase, customer review, star ratings
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -231,6 +231,18 @@ If you like The Post Grid Plugin, then consider checking out our other WordPress
 06. Styles
 
 == Changelog ==
+
+= 3.0.6 (December 22, 2026) =
+* Security: Fixed an issue where a shortcode placed in the video field of a front-end submission could run when the testimonial was opened in the dashboard or displayed.
+* Security: Front-end submissions now accept only YouTube and Vimeo video URLs.
+* Security: Shortcodes and block markup in the text of front-end submissions no longer run, including when written as HTML entities.
+* Security: A shortcode in the title of an embedded video no longer runs, and front-end submissions accept only the listed social networks.
+* Security: Shortcodes saved in testimonial fields before this release no longer run where testimonials are shown with the plugin's block or an Elementor widget.
+* Security: The testimonial text of front-end submissions accepts simple formatting tags only.
+* Security: A forged isotope filter button stored in a testimonial body can no longer run script through jQuery when the testimonial wall or the Shortcode Generator preview is viewed (stored XSS).
+* Security: Pagination links no longer carry the visitor's request query keys, so a crafted page URL can no longer inject shortcode brackets into the output of a block or shortcode that has pagination on (unauthenticated content injection).
+* Added: rttss_submission_allowed_html filter for the tags accepted in front-end submissions.
+* Added: rttss_allowed_video_hosts filter for the video hosts accepted from front-end submissions.
 
 = 3.0.5 (December 06, 2026) =
 * Security: Fixed a stored Cross-Site Scripting (XSS) vulnerability where markup placed in a submitted testimonial's text could run as script in a visitor's browser on Load More, AJAX pagination and the Isotope filter counter.

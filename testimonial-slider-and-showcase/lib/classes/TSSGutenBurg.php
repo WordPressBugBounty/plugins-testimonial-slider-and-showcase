@@ -52,7 +52,8 @@ if ( ! class_exists( 'TSSGutenBurg' ) ) :
 				return;
 			}
 
-			return do_shortcode( '[rt-testimonial id="' . absint( $atts['gridId'] ) . '"]' );
+			// WordPress runs shortcodes over block output, visitor-submitted text included.
+			return TSSPro()->tssNoShortcodes( do_shortcode( '[rt-testimonial id="' . absint( $atts['gridId'] ) . '"]' ) );
 		}
 
 		/**

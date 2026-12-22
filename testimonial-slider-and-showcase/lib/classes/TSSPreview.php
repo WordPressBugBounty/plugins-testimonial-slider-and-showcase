@@ -352,7 +352,7 @@ if ( ! class_exists( 'TSSPreview' ) ) :
 						$arg['company']      = get_post_meta( $iID, 'tss_company', true );
 						$arg['location']     = get_post_meta( $iID, 'tss_location', true );
 						$arg['rating']       = get_post_meta( $iID, 'tss_rating', true );
-						$arg['video']        = get_post_meta( $iID, 'tss_video', true );
+						$arg['video']        = TSSPro()->tssVideoUrl( get_post_meta( $iID, 'tss_video', true ) );
 						$arg['social_media'] = get_post_meta( $iID, 'tss_social_media', true );
 						$arg['pLink']        = get_permalink();
 						$aHtml               = null;
@@ -367,7 +367,7 @@ if ( ! class_exists( 'TSSPreview' ) ) :
 							$arg['testimonial'] = TSSPro()->tssFormatContent( get_the_content() );
 						}
 
-						$arg['video_url'] = get_post_meta( $iID, 'tss_video', true );
+						$arg['video_url'] = TSSPro()->tssVideoUrl( get_post_meta( $iID, 'tss_video', true ) );
 
 						if ( $isIsotope ) {
 							// get_the_terms() reads the term cache WP_Query already primed for this

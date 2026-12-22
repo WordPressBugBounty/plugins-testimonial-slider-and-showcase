@@ -96,6 +96,20 @@
 		return $(el).closest('.item-content').length > 0;
 	}
 
+	/**
+	 * A testimonial body stored through the submission form (or written by an
+	 * Editor) can forge an isotope filter button with a data-filter value such as
+	 * "<img onerror=...>:eq(0)". jQuery's .is()/.filter() hand any value that
+	 * matches rneedsContext (it contains ":eq(0)") to jQuery(), whose HTML branch
+	 * then builds that <img> and runs its onerror in the viewer's session. A real
+	 * filter is only "*" (show all) or ".iso_<term id>", so anything else is
+	 * rejected and treated as show-all. Never pass an unchecked value to .is().
+	 */
+	function tssSafeFilter(value) {
+		return typeof value === 'string' && /^(\*|\.iso_\d+)$/.test(value) ? value : '*';
+	}
+
+
 	function tssCacheLoadMoreLabel() {
 		$('.tss-load-more .rt-button').each(function () {
 			if (tssIsStoredContent(this)) {
@@ -371,6 +385,11 @@
 
 		$('.tss-wrapper').each(function (index) {
 			var container = $(this);
+			// Skip a .tss-wrapper forged inside a testimonial body (see
+			// tssIsStoredContent); only the renderer's own wall is initialised.
+			if (tssIsStoredContent(this)) {
+				return;
+			}
 			var str = $(this).attr('data-layout');
 			if (str) {
 				var qsRegex,
@@ -498,7 +517,7 @@
 				} else if (Iso.length) {
 					var IsoButton = container.find('.tss-isotope-button-wrapper');
 					if (!buttonFilter) {
-						buttonFilter = IsoButton.find('.rt-iso-button.selected').data('filter');
+						buttonFilter = tssSafeFilter(IsoButton.find('.rt-iso-button.selected').data('filter'));
 					}
 					var isotope = Iso.imagesLoaded(function () {
 						Iso.parents('.rt-row').removeClass('tss-pre-loader');
@@ -529,7 +548,7 @@
 
 					IsoButton.on('click', '.rt-iso-button', function (e) {
 						e.preventDefault();
-						buttonFilter = $(this).attr('data-filter');
+						buttonFilter = tssSafeFilter($(this).attr('data-filter'));
 						isotope.isotope();
 						$(this).parent().find('.selected').removeClass('selected');
 						$(this).addClass('selected');
@@ -746,13 +765,15 @@
 	 * sent no data-filter-total (the rating filter has no category tally).
 	 */
 	function tssActiveFilter(container) {
-		var active = container.find('.tss-isotope-button-wrapper .rt-iso-button.selected').first();
+		var active = container.find('.tss-isotope-button-wrapper .rt-iso-button.selected').not(function () {
+			return tssIsStoredContent(this);
+		}).first();
 
 		if (!active.length) {
 			return null;
 		}
 
-		var filter = active.attr('data-filter'),
+		var filter = tssSafeFilter(active.attr('data-filter')),
 			total = parseInt(active.attr('data-filter-total'), 10);
 
 		if (!filter || isNaN(total)) {
@@ -1105,8 +1126,15 @@
 
 	function isoFilterCounter(container, isotope) {
 		container.find('.tss-isotope-button-wrapper .rt-iso-button').each(function () {
+			// A pill forged inside a testimonial body is not a real filter; its
+			// data-filter is attacker text (see tssIsStoredContent) and must never
+			// reach isotope.find() as a selector.
+			if (tssIsStoredContent(this)) {
+				return;
+			}
+
 			var self = $(this),
-				filter = self.data('filter'),
+				filter = tssSafeFilter(self.data('filter')),
 				total = self.attr('data-filter-total');
 
 			// The renderers send the real total for the whole wall. Counting the
@@ -1245,7 +1273,7 @@
 	function renderIsotope(container, $isotope, data, IsoButton) {
 		var qsRegexG, buttonFilter;
 		if (!buttonFilter) {
-			buttonFilter = IsoButton.find('.rt-iso-button.selected').data('filter');
+			buttonFilter = tssSafeFilter(IsoButton.find('.rt-iso-button.selected').data('filter'));
 		}
 
 		$isotope.append(data).isotope('appended', data).isotope('reloadItems').isotope('updateSortData');
@@ -1256,7 +1284,7 @@
 
 		$(IsoButton).on('click', '.rt-iso-button', function (e) {
 			e.preventDefault();
-			buttonFilter = $(this).attr('data-filter');
+			buttonFilter = tssSafeFilter($(this).attr('data-filter'));
 			$isotope.isotope();
 			$(this).parent().find('.selected').removeClass('selected');
 			$(this).addClass('selected');

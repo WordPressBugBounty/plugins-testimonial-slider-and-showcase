@@ -252,7 +252,7 @@ if ( ! class_exists( 'TSSProLoadMoreResponse' ) ) :
 							$arg['company']      = get_post_meta( $iID, 'tss_company', true );
 							$arg['location']     = get_post_meta( $iID, 'tss_location', true );
 							$arg['rating']       = get_post_meta( $iID, 'tss_rating', true );
-							$arg['video']        = get_post_meta( $iID, 'tss_video', true );
+							$arg['video']        = TSSPro()->tssVideoUrl( get_post_meta( $iID, 'tss_video', true ) );
 							// The layout templates read $video_url, which is what
 							// TSSProSC, TSSElementorRender and TSSPreview all set. Only
 							// 'video' was set here, so every video layout lost its player
@@ -543,7 +543,7 @@ if ( ! class_exists( 'TSSProLoadMoreResponse' ) ) :
 					$arg['company']      = get_post_meta( $iID, 'tss_company', true );
 					$arg['location']     = get_post_meta( $iID, 'tss_location', true );
 					$arg['rating']       = get_post_meta( $iID, 'tss_rating', true );
-					$arg['video']        = get_post_meta( $iID, 'tss_video', true );
+					$arg['video']        = TSSPro()->tssVideoUrl( get_post_meta( $iID, 'tss_video', true ) );
 					// See the note in tssLoadMore(): the templates read $video_url.
 					$arg['video_url']    = $arg['video'];
 					$arg['social_media'] = get_post_meta( $iID, 'tss_social_media', true );

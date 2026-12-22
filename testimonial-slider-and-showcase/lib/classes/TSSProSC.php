@@ -27,6 +27,18 @@ if ( ! class_exists( 'TSSProSC' ) ) :
 		 */
 		public function __construct() {
 			add_shortcode( 'rt-testimonial', [ $this, 'testimonial_shortcode' ] );
+			add_filter( 'elementor/widget/render_content', [ $this, 'elementorWidgetHtml' ], PHP_INT_MAX, 2 );
+		}
+
+		/**
+		 * The Elementor testimonial widgets' HTML, closed to later shortcode passes.
+		 *
+		 * @param string $html   Widget HTML.
+		 * @param object $widget Elementor widget.
+		 * @return string
+		 */
+		public function elementorWidgetHtml( $html, $widget ) {
+			return 0 === strpos( $widget->get_name(), 'rt-testimonial-' ) ? TSSPro()->tssNoShortcodes( $html ) : $html;
 		}
 
 		/**
@@ -360,7 +372,7 @@ if ( ! class_exists( 'TSSProSC' ) ) :
 						$arg['company']      = get_post_meta( $iID, 'tss_company', true );
 						$arg['location']     = get_post_meta( $iID, 'tss_location', true );
 						$arg['rating']       = get_post_meta( $iID, 'tss_rating', true );
-						$arg['video']        = get_post_meta( $iID, 'tss_video', true );
+						$arg['video']        = TSSPro()->tssVideoUrl( get_post_meta( $iID, 'tss_video', true ) );
 						$arg['social_media'] = get_post_meta( $iID, 'tss_social_media', true );
 						$arg['pLink']        = get_permalink();
 						$aHtml               = null;
@@ -375,7 +387,7 @@ if ( ! class_exists( 'TSSProSC' ) ) :
 							$arg['testimonial'] = TSSPro()->tssFormatContent( get_the_content() );
 						}
 
-						$arg['video_url'] = get_post_meta( $iID, 'tss_video', true );
+						$arg['video_url'] = TSSPro()->tssVideoUrl( get_post_meta( $iID, 'tss_video', true ) );
 
 						if ( $isIsotope && taxonomy_exists( TSSPro()->taxonomies['category'] ) ) {
 							// get_the_terms() reads the term cache WP_Query already primed for this
@@ -530,7 +542,7 @@ if ( ! class_exists( 'TSSProSC' ) ) :
 				$html .= '<p>' . esc_html__( 'No shortCode found', 'testimonial-slider-showcase' ) . '</p>';
 			}
 
-			return $html;
+			return TSSPro()->tssNoShortcodes( $html );
 		}
 
 		/**

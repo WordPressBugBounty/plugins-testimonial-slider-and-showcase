@@ -41,8 +41,36 @@ if ( ! class_exists( 'TSSProPostMeta' ) ) :
 			wp_nonce_field( TSSPro()->nonceText(), TSSPro()->nonceId() );
 
 			echo '<div class="tss-meta-wrapper">';
-			TSSPro()->printHtml( TSSPro()->rtFieldGenerator( TSSPro()->singleTestimonialFields() ), true );
+			echo wp_kses( stripslashes_deep( TSSPro()->rtFieldGenerator( TSSPro()->singleTestimonialFields() ) ), $this->allowed_field_html() );
 			echo '</div>';
+		}
+
+		/**
+		 * Markup the testimonial fields may print: post markup plus form controls
+		 * and the video player.
+		 *
+		 * @return array
+		 */
+		private function allowed_field_html() {
+			$control = array_fill_keys(
+				[ 'type', 'name', 'value', 'id', 'class', 'style', 'title', 'placeholder', 'checked', 'selected', 'disabled', 'readonly', 'required', 'multiple', 'min', 'max', 'step', 'size', 'maxlength', 'pattern', 'rows', 'cols', 'autocomplete', 'data-*', 'aria-*' ],
+				true
+			);
+
+			$html = wp_kses_allowed_html( 'post' );
+
+			foreach ( [ 'input', 'select', 'option', 'optgroup', 'textarea' ] as $tag ) {
+				$html[ $tag ] = $control;
+			}
+
+			$html['optgroup']['label'] = true;
+			$html['source']            = [
+				'type' => true,
+				'src'  => true,
+			];
+			$html['iframe']            = array_fill_keys( [ 'src', 'width', 'height', 'title', 'class', 'id', 'style', 'frameborder', 'allow', 'allowfullscreen', 'referrerpolicy', 'loading', 'sandbox', 'data-*' ], true );
+
+			return $html;
 		}
 
 		/**

@@ -22,6 +22,7 @@ if ( ! class_exists( 'TSSFrontEndSubmission' ) ) :
 			add_shortcode( 'tss-testimonial-submit', [ $this, 'testimonial_submission' ] );
 			add_action( 'wp_ajax_tss_submit_action', [ $this, 'tss_submit_action' ] );
 			add_action( 'wp_ajax_nopriv_tss_submit_action', [ $this, 'tss_submit_action' ] );
+			add_filter( 'embed_oembed_html', [ $this, 'embedWithoutShortcodes' ], PHP_INT_MAX, 4 );
 		}
 
 		/**
@@ -85,7 +86,9 @@ if ( ! class_exists( 'TSSFrontEndSubmission' ) ) :
 			$msg         = $data = null;
 			$required    = [];
 			$name        = isset( $_REQUEST['tss_name'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['tss_name'] ) ) : '';
-			$testimonial = isset( $_REQUEST['tss_testimonial'] ) ? wp_kses_post( wp_unslash( $_REQUEST['tss_testimonial'] ) ) : '';
+			$testimonial = isset( $_REQUEST['tss_testimonial'] ) ? wp_kses( wp_unslash( $_REQUEST['tss_testimonial'] ), $this->allowedTestimonialHtml() ) : '';
+			$name        = $this->withoutShortcodes( $name );
+			$testimonial = str_replace( '<!--', '&lt;!--', $this->withoutShortcodes( $testimonial ) ); // No block markup either.
 			$recaptcha   = isset( $_REQUEST['g-recaptcha-response'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['g-recaptcha-response'] ) ) : '';
 
 			if ( empty( $name ) ) {
@@ -102,6 +105,13 @@ if ( ! class_exists( 'TSSFrontEndSubmission' ) ) :
 
 			if ( empty( $recaptcha ) && $enableRecaptcha ) {
 				$required['tss_recaptcha'] = esc_html__( 'reCAPTCHA field is required', 'testimonial-slider-showcase' );
+			}
+
+			$video = isset( $_REQUEST['tss_video'] ) ? wp_unslash( $_REQUEST['tss_video'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated by tssVideoUrl().
+
+			if ( ! empty( $video ) && array_key_exists( 'tss_video', TSSPro()->tssFrontEndSubmitFields() ) && '' === TSSPro()->tssVideoUrl( $video, true ) ) {
+				$msg                   = esc_html__( 'Please enter a valid YouTube or Vimeo video URL.', 'testimonial-slider-showcase' );
+				$required['tss_video'] = $msg;
 			}
 
 			if ( empty( $required ) ) {
@@ -260,6 +270,99 @@ if ( ! class_exists( 'TSSFrontEndSubmission' ) ) :
 		}
 
 		/**
+		 * Tags a visitor may use in the testimonial text: simple formatting, and no
+		 * class, style or data attributes the plugin's own scripts and styles act on.
+		 *
+		 * @return array
+		 */
+		private function allowedTestimonialHtml() {
+			$html      = array_fill_keys( [ 'b', 'strong', 'i', 'em', 'u', 's', 'br', 'p', 'blockquote', 'q', 'cite', 'code', 'ul', 'ol', 'li' ], [] );
+			$html['a'] = [
+				'href'  => true,
+				'title' => true,
+			];
+
+			return apply_filters( 'rttss_submission_allowed_html', $html );
+		}
+
+		/**
+		 * Submitted text with square brackets turned into round ones, so no
+		 * shortcode a visitor types can run.
+		 *
+		 * Brackets written as HTML entities count too, however they are nested:
+		 * the edit screen turns an entity back into its character on every save.
+		 *
+		 * @param string $text Submitted text.
+		 * @return string
+		 */
+		private function withoutShortcodes( $text ) {
+			// WordPress drops backslashes on save, which could complete an entity.
+			$text = str_replace( '\\', '', (string) $text );
+
+			do {
+				$before = $text;
+				$text   = preg_replace_callback( '/&(?:#(\d+)|#x([0-9a-f]+)|[a-z][a-z0-9]*(?=;));?/i', [ $this, 'decodeEntity' ], $text );
+				// An encoded ampersand that starts another entity.
+				$text = preg_replace( '/&(?:amp|#0*38|#x0*26);?(?=#x?[0-9a-f]|[a-z][a-z0-9]*;)/i', '&', $text );
+			} while ( $before !== $text );
+
+			return str_replace( [ '[', ']' ], [ '(', ')' ], $text );
+		}
+
+		/**
+		 * One HTML entity as plain text, if it stands for a harmless ASCII
+		 * character. Markup characters and everything else stay encoded.
+		 *
+		 * @param array $match Entity, decimal code, hexadecimal code.
+		 * @return string
+		 */
+		private function decodeEntity( $match ) {
+			if ( ! empty( $match[2] ) ) {
+				$code = hexdec( $match[2] );
+			} elseif ( isset( $match[1] ) && '' !== $match[1] ) {
+				$code = (float) $match[1];
+			} else {
+				$char = html_entity_decode( $match[0], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+				$code = 1 === strlen( $char ) ? ord( $char ) : 0;
+			}
+
+			if ( $code < 32 || $code > 126 || in_array( chr( (int) $code ), [ '<', '>', '"', "'", '&', '\\' ], true ) ) {
+				return $match[0];
+			}
+
+			return chr( (int) $code );
+		}
+
+		/**
+		 * A testimonial's embedded player without square brackets. The video's
+		 * title is printed in it, and whoever uploaded the video chose that title:
+		 * it could hold a shortcode, which would run with the text around it.
+		 *
+		 * @param string $html    Embed HTML.
+		 * @param string $url     Embedded URL.
+		 * @param array  $attr    Embed attributes.
+		 * @param int    $post_id Post the embed belongs to.
+		 * @return string
+		 */
+		public function embedWithoutShortcodes( $html, $url, $attr, $post_id ) {
+			if ( ! is_string( $html ) || get_post_type( $post_id ) !== TSSPro()->post_type ) {
+				return $html;
+			}
+
+			return preg_replace_callback(
+				'#<script\b.*?</script>|&\#0*9[13];|[\[\]]#is',
+				function ( $match ) {
+					if ( '<' === $match[0][0] ) {
+						return $match[0];
+					}
+
+					return in_array( substr( rtrim( $match[0], ';' ), -1 ), [ '[', '1' ], true ) ? '(' : ')';
+				},
+				$html
+			);
+		}
+
+		/**
 		 * Sanitize
 		 *
 		 * @param array $request Request.
@@ -286,21 +389,24 @@ if ( ! class_exists( 'TSSFrontEndSubmission' ) ) :
 							'em'     => [],
 							'strong' => [],
 						];
-						$value   = wp_kses( $request[ $key ], $allowed );
+						$value   = $this->withoutShortcodes( wp_kses( $request[ $key ], $allowed ) );
 					} elseif ( 'rating' === $field['type'] ) {
 						$value = absint( $request[ $key ] );
+					} elseif ( 'video' === $field['type'] ) {
+						$value = TSSPro()->tssVideoUrl( wp_unslash( $request[ $key ] ), true );
 					} elseif ( 'email' === $field['type'] ) {
 						$value = sanitize_email( $request[ $key ] );
 					} elseif ( 'socialMedia' === $field['type'] ) {
 						$sFields = $request[ $key ];
 						$value   = [];
-						foreach ( $sFields as $sKey => $sValue ) {
-							if ( ! empty( $sValue ) ) {
-								$value[ $sKey ] = sanitize_text_field( $sValue );
+						$known   = ! empty( $field['options'] ) ? $field['options'] : [];
+						foreach ( (array) $sFields as $sKey => $sValue ) {
+							if ( ! empty( $sValue ) && isset( $known[ $sKey ] ) ) {
+								$value[ $sKey ] = $this->withoutShortcodes( sanitize_text_field( $sValue ) );
 							}
 						}
 					} else {
-						$value = sanitize_text_field( $request[ $key ] );
+						$value = $this->withoutShortcodes( sanitize_text_field( $request[ $key ] ) );
 					}
 					$sanitizeValue[ $key ] = $value;
 				}

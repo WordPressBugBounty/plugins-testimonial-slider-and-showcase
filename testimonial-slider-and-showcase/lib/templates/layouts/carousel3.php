@@ -13,15 +13,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 $level = [];
 
 if ( in_array( 'designation', $items, true ) && $designation ) {
-	$level[] = "<span class='author-designation'>" . esc_html( $designation ) . '</span>';
+	$level[] = "<span class='author-designation'>" . TSSPro()->tssEscField( $designation ) . '</span>';
 }
 
 if ( in_array( 'company', $items, true ) && $company ) {
-	$level[] = "<span class='item-company'>" . esc_html( $company ) . '</span>';
+	$level[] = "<span class='item-company'>" . TSSPro()->tssEscField( $company ) . '</span>';
 }
 
 if ( in_array( 'location', $items, true ) && $location ) {
-	$level[] = "<span class='author-location'>" . esc_html( $location ) . '</span>';
+	$level[] = "<span class='author-location'>" . TSSPro()->tssEscField( $location ) . '</span>';
 }
 
 $html  = null;
@@ -53,7 +53,7 @@ if ( in_array( 'rating', $items, true ) ) {
 }
 
 if ( in_array( 'author', $items, true ) && $author ) {
-	$html .= $link && function_exists( 'rttsp' ) ? "<h3 class='author-name'><a href='{$pLink}'>" . esc_html( $author ) . '</a></h3>' : "<h3 class='author-name'>" . esc_html( $author ) . '</h3>';
+	$html .= $link && function_exists( 'rttsp' ) ? "<h3 class='author-name'><a href='{$pLink}'>" . TSSPro()->tssEscField( $author ) . '</a></h3>' : "<h3 class='author-name'>" . TSSPro()->tssEscField( $author ) . '</h3>';
 }
 
 if ( ! empty( $level ) ) {

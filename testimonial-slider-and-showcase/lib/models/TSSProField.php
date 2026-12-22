@@ -730,12 +730,7 @@ if ( ! class_exists( 'TSSProField' ) ) :
             $h .= '</div>';
             $h .= "<div class='rt-video-preview'>";
 
-            if ( !empty( $value ) ) {
-
-                $h .= apply_filters('the_content', TSSPro()->htmlKses($value, 'basic'));
-
-
-            }
+            $h .= TSSPro()->tssVideoEmbed( $value );
             $h .= '</div>';
             $h .= '</div>';
             return $h;

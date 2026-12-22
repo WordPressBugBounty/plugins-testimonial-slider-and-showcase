@@ -361,7 +361,7 @@ if ( ! class_exists( 'TSSElementorRender' ) ) :
 					$arg['company']      = get_post_meta( $iID, 'tss_company', true );
 					$arg['location']     = get_post_meta( $iID, 'tss_location', true );
 					$arg['rating']       = get_post_meta( $iID, 'tss_rating', true );
-					$arg['video']        = get_post_meta( $iID, 'tss_video', true );
+					$arg['video']        = TSSPro()->tssVideoUrl( get_post_meta( $iID, 'tss_video', true ) );
 					$arg['social_media'] = get_post_meta( $iID, 'tss_social_media', true );
 					$arg['pLink']        = get_permalink();
 					$aHtml               = null;
@@ -375,7 +375,7 @@ if ( ! class_exists( 'TSSElementorRender' ) ) :
 						}
 					}
 
-					$arg['video_url'] = get_post_meta( $iID, 'tss_video', true );
+					$arg['video_url'] = TSSPro()->tssVideoUrl( get_post_meta( $iID, 'tss_video', true ) );
 					if ( $isIsotope && taxonomy_exists( TSSPro()->taxonomies['category'] ) ) {
 						// get_the_terms() reads the term cache WP_Query already primed for this
 						// page of posts. wp_get_post_terms() goes to the database for every single

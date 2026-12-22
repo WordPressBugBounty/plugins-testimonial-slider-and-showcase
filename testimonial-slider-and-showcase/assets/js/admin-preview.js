@@ -1,6 +1,23 @@
 (function ($) {
     'use strict';
 
+    // A published testimonial body (a front-end submission, or content written by
+    // an Editor) can forge an isotope filter button. The real filter pills the
+    // Shortcode Generator prints are <span class="rt-iso-button"> OUTSIDE the
+    // testimonial text; anything matching inside .item-content is attacker-supplied
+    // and must be ignored.
+    function tssIsStoredContent(el) {
+        return $(el).closest('.item-content').length > 0;
+    }
+
+    // A real isotope filter value is only "*" (show all) or ".iso_<term id>".
+    // jQuery .is() builds HTML from any value containing ":eq(0)" and a leading
+    // "<", so a forged data-filter like "<img onerror=...>:eq(0)" would run in the
+    // viewer's session. Reject anything else and fall back to show-all.
+    function tssSafeFilter(value) {
+        return typeof value === 'string' && /^(\*|\.iso_\d+)$/.test(value) ? value : '*';
+    }
+
     $(function(){
         renderTssPreview();
         $("#rt_tss_sc_settings_meta").on('change', 'select,input', function () {
@@ -38,16 +55,21 @@
 
         $(document).on('mouseover', '.tss-isotope-button-wrapper button',
             function () {
+                // A filter pill forged inside a testimonial body is not a real
+                // control (see tssIsStoredContent): do not build a tooltip from it.
+                if (tssIsStoredContent(this)) {
+                    return;
+                }
                 var self = $(this),
                     count = self.attr('data-filter-counter'),
                     id = self.parents('.tss-wrapper').attr('id');
-                console.log(count);
-                $tooltip = '<div class="tss-tooltip" id="tss-tooltip-' + id + '">' +
-                    '<div class="tss-tooltip-content">' + count + '</div>' +
-                    '<div class="tss-tooltip-bottom"></div>' +
-                    '</div>';
+                // Build the tooltip as DOM and set the count as text, so
+                // data-filter-counter is never parsed as HTML.
+                var $tooltip = $('<div class="tss-tooltip" />')
+                    .attr('id', 'tss-tooltip-' + id)
+                    .append($('<div class="tss-tooltip-content" />').text(count))
+                    .append('<div class="tss-tooltip-bottom"></div>');
                 $('body').append($tooltip);
-                var $tooltip = $('body > .tss-tooltip');
                 var tHeight = $tooltip.outerHeight();
                 var tBottomHeight = $tooltip.find('.tss-tooltip-bottom').outerHeight();
                 var tWidth = $tooltip.outerWidth();
@@ -247,7 +269,7 @@
                 if (Iso.length) {
                     var IsoButton = container.find(".tss-isotope-button-wrapper");
                     if (!buttonFilter) {
-                        buttonFilter = IsoButton.find('button.selected').data('filter');
+                        buttonFilter = tssSafeFilter(IsoButton.find('button.selected').data('filter'));
                     }
                     var isotope = Iso.imagesLoaded(function () {
                         preFunction();
@@ -273,7 +295,7 @@
 
                     IsoButton.on('click', 'button', function (e) {
                         e.preventDefault();
-                        buttonFilter = $(this).attr('data-filter');
+                        buttonFilter = tssSafeFilter($(this).attr('data-filter'));
                         isotope.isotope();
                         $(this).parent().find('.selected').removeClass('selected');
                         $(this).addClass('selected');
@@ -464,8 +486,13 @@
         // The filter buttons are <span class="rt-iso-button">, never <button>, so
         // this matched nothing and no count ever reached the Layout Preview.
         container.find('.tss-isotope-button-wrapper .rt-iso-button').each(function () {
+            // A pill forged inside a testimonial body is not a real filter (see
+            // tssIsStoredContent); its data-filter must never reach isotope.find().
+            if (tssIsStoredContent(this)) {
+                return;
+            }
             var self = $(this),
-                filter = self.data("filter"),
+                filter = tssSafeFilter(self.data("filter")),
                 total = self.attr("data-filter-total");
 
             // TSSPreview sends the real total for the whole wall. Counting the DOM

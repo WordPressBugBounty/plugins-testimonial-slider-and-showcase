@@ -292,6 +292,131 @@ if ( ! class_exists( 'TSSProHelper' ) ) :
 		}
 
 		/**
+		 * Finished testimonial HTML that no later shortcode pass can act on.
+		 *
+		 * A block's or Elementor widget's HTML becomes page content, and WordPress
+		 * runs do_shortcode() over that. A shortcode a visitor saved in any field
+		 * (designation, company...) would run there as if the site owner wrote it.
+		 * Shortcodes meant to run in the testimonial text have already run by now.
+		 *
+		 * The zero in &#091; matters: do_shortcode() turns &#91; back into a bracket
+		 * when it finishes, which would re-arm the text for the next pass.
+		 *
+		 * @param string $html Testimonial HTML.
+		 * @return string
+		 */
+		public function tssNoShortcodes( $html ) {
+			if ( ! is_string( $html ) || '' === $html ) {
+				return $html;
+			}
+
+			$safe = preg_replace_callback(
+				'#<(script|style)\b.*?</\1>|\[|\]|&\#0*9[13];#is',
+				function ( $match ) {
+					if ( '<' === $match[0][0] ) {
+						return $match[0];
+					}
+
+					return '[' === $match[0] || '1;' === substr( $match[0], -2 ) ? '&#091;' : '&#093;';
+				},
+				$html
+			);
+
+			// The pattern can only fail on a broken <script>; never skip the encoding.
+			return null === $safe ? str_replace( [ '[', ']', '&#91;', '&#93;' ], [ '&#091;', '&#093;', '&#091;', '&#093;' ], $html ) : $safe;
+		}
+
+		/**
+		 * A testimonial field as text: escaped, and with its brackets encoded.
+		 *
+		 * @param mixed $text Field value.
+		 * @return string
+		 */
+		public function tssEscField( $text ) {
+			return $this->tssNoShortcodes( esc_html( $text ) );
+		}
+
+		/**
+		 * A testimonial's video value, only if it is a plain http(s) URL.
+		 *
+		 * Visitors can submit this value, so anything else (a shortcode, markup,
+		 * a URL with something appended) is dropped and never reaches an embed.
+		 *
+		 * @param mixed $url        Raw tss_video value.
+		 * @param bool  $check_host Also require a YouTube or Vimeo address. Used for
+		 *                          front-end submissions; videos an editor saved
+		 *                          from another host keep working.
+		 * @return string The URL, or an empty string.
+		 */
+		public function tssVideoUrl( $url, $check_host = false ) {
+			if ( ! is_string( $url ) ) {
+				return '';
+			}
+
+			// The edit screen saves through esc_url(), which encodes ampersands. No other
+			// entity belongs in a URL: it could stand for a bracket.
+			$url = str_replace( [ '&#038;', '&amp;' ], '&', trim( $url ) );
+
+			if ( ! preg_match( '#^https?://[^\s\[\]<>"\'\\\\]+$#iD', $url ) || preg_match( '/&(?:#|[a-z0-9]+;)/i', $url ) ) {
+				return '';
+			}
+
+			$url = esc_url_raw( $url, [ 'http', 'https' ] );
+
+			if ( ! $check_host || '' === $url ) {
+				return $url;
+			}
+
+			$host  = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+			$hosts = apply_filters( 'rttss_allowed_video_hosts', [ 'youtube.com', 'youtu.be', 'youtube-nocookie.com', 'vimeo.com' ] );
+
+			foreach ( (array) $hosts as $allowed ) {
+				if ( $host === $allowed || substr( $host, -strlen( '.' . $allowed ) ) === '.' . $allowed ) {
+					return $url;
+				}
+			}
+
+			return '';
+		}
+
+		/**
+		 * The player for a testimonial's video URL.
+		 *
+		 * Never run this value through the_content or do_shortcode(): it can come
+		 * from an anonymous visitor, and both would execute any shortcode in it.
+		 *
+		 * @param mixed $url Raw tss_video value.
+		 * @return string
+		 */
+		public function tssVideoEmbed( $url ) {
+			global $wp_embed;
+
+			$url = $this->tssVideoUrl( $url );
+
+			if ( '' === $url ) {
+				return '';
+			}
+
+			$file = wp_check_filetype( (string) wp_parse_url( $url, PHP_URL_PATH ), wp_get_mime_types() );
+
+			if ( $file['ext'] && in_array( strtolower( $file['ext'] ), wp_get_video_extensions(), true ) ) {
+				return (string) wp_video_shortcode( [ 'src' => $url ] );
+			}
+
+			if ( ! $wp_embed instanceof WP_Embed ) {
+				return '';
+			}
+
+			// WP_Embed rather than wp_oembed_get(), which has no cache and would ask
+			// the provider again on every view. Known providers only, no discovery.
+			add_filter( 'embed_oembed_discover', '__return_false', PHP_INT_MAX );
+			$html = $wp_embed->shortcode( [], $url );
+			remove_filter( 'embed_oembed_discover', '__return_false', PHP_INT_MAX );
+
+			return (string) $html;
+		}
+
+		/**
 		 * A testimonial's text, formatted for display: paragraphs, typography,
 		 * smilies and shortcodes, the formatters core itself attaches to the_content.
 		 *
@@ -561,7 +686,7 @@ if ( ! class_exists( 'TSSProHelper' ) ) :
 			 * function.
 			 */
 			$pagination_args = [
-				'base'               => get_pagenum_link( 1 ) . '%_%',
+				'base'               => $this->tssPaginationLink( 1 ) . '%_%',
 				'format'             => 'page/%#%',
 				'total'              => $numpages,
 				'current'            => $paged,
@@ -588,6 +713,25 @@ if ( ! class_exists( 'TSSProHelper' ) ) :
 			}
 
 			return $html;
+		}
+
+		/**
+		 * Build a safe pagination link for the current page.
+		 *
+		 * get_pagenum_link() copies every query key from the visitor's request URL. A
+		 * crafted key can carry shortcode brackets that survive into the link, and the
+		 * block that prints this output has it re-scanned by core's do_shortcode on
+		 * the_content. Neutralise the brackets ( [ and ] -> %5B / %5D ) so no visitor
+		 * query key can inject a shortcode, and escape for the href attribute. Legitimate
+		 * pagination URLs carry no brackets, so this leaves them unchanged.
+		 *
+		 * @param int $num Page number.
+		 * @return string Escaped, bracket-neutralised pagination URL.
+		 */
+		private function tssPaginationLink( $num ) {
+			$link = str_replace( array( '[', ']' ), array( '%5B', '%5D' ), get_pagenum_link( $num ) );
+
+			return esc_url( $link );
 		}
 
 		public function pagination( $pages = '', $range = 4, $ajax = false, $scID = '', $scMeta = null ) {
@@ -663,28 +807,28 @@ if ( ! class_exists( 'TSSProHelper' ) ) :
 				$html .= '<ul class="pagination-list">';
 
 				if ( $paged > 2 && $paged > $range + 1 && $showitems < $pages ) {
-					$html .= "<li><a data-paged='1' href='" . get_pagenum_link( 1 ) . "' aria-label='First'>&laquo;</a></li>";
+					$html .= "<li><a data-paged='1' href='" . $this->tssPaginationLink( 1 ) . "' aria-label='First'>&laquo;</a></li>";
 				}
 
 				if ( $paged > 1 && $showitems < $pages ) {
 					$p     = $paged - 1;
-					$html .= "<li><a data-paged='{$p}' href='" . get_pagenum_link( $p ) . "' aria-label='Previous'>&lsaquo;</a></li>";
+					$html .= "<li><a data-paged='{$p}' href='" . $this->tssPaginationLink( $p ) . "' aria-label='Previous'>&lsaquo;</a></li>";
 				}
 
 				for ( $i = 1; $i <= $pages; $i++ ) {
 					if ( 1 != $pages && ( ! ( $i >= $paged + $range + 1 || $i <= $paged - $range - 1 ) || $pages <= $showitems ) ) {
 						$html .= ( $paged == $i ) ? '<li class="active"><span>' . $i . '</span>
-						</li>' : "<li><a data-paged='{$i}' href='" . get_pagenum_link( $i ) . "'>" . $i . '</a></li>';
+						</li>' : "<li><a data-paged='{$i}' href='" . $this->tssPaginationLink( $i ) . "'>" . $i . '</a></li>';
 					}
 				}
 
 				if ( $paged < $pages && $showitems < $pages ) {
 					$p     = $paged + 1;
-					$html .= "<li><a data-paged='{$p}' href=\"" . get_pagenum_link( $paged + 1 ) . "\"  aria-label='Next'>&rsaquo;</a></li>";
+					$html .= "<li><a data-paged='{$p}' href=\"" . $this->tssPaginationLink( $paged + 1 ) . "\"  aria-label='Next'>&rsaquo;</a></li>";
 				}
 
 				if ( $paged < $pages - 1 && $paged + $range - 1 < $pages && $showitems < $pages ) {
-					$html .= "<li><a data-paged='{$pages}' href='" . get_pagenum_link( $pages ) . "' aria-label='Last'>&raquo;</a></li>";
+					$html .= "<li><a data-paged='{$pages}' href='" . $this->tssPaginationLink( $pages ) . "' aria-label='Last'>&raquo;</a></li>";
 				}
 
 				$html .= '</ul>';
@@ -719,26 +863,26 @@ if ( ! class_exists( 'TSSProHelper' ) ) :
 				$html .= '<ul class="pagination"><li class="disabled hidden-xs"><span><span aria-hidden="true">Page ' . $paged . ' of ' . $pages . '</span></span></li>';
 
 				if ( $paged > 2 && $paged > $range + 1 && $showitems < $pages ) {
-					$html .= "<li><a href='" . get_pagenum_link( 1 ) . "' aria-label='First'>&laquo;<span class='hidden-xs'> First</span></a></li>";
+					$html .= "<li><a href='" . $this->tssPaginationLink( 1 ) . "' aria-label='First'>&laquo;<span class='hidden-xs'> First</span></a></li>";
 				}
 
 				if ( $paged > 1 && $showitems < $pages ) {
-					$html .= "<li><a href='" . get_pagenum_link( $paged - 1 ) . "' aria-label='Previous'>&lsaquo;<span class='hidden-xs'> Previous</span></a></li>";
+					$html .= "<li><a href='" . $this->tssPaginationLink( $paged - 1 ) . "' aria-label='Previous'>&lsaquo;<span class='hidden-xs'> Previous</span></a></li>";
 				}
 
 				for ( $i = 1; $i <= $pages; $i++ ) {
 					if ( 1 != $pages && ( ! ( $i >= $paged + $range + 1 || $i <= $paged - $range - 1 ) || $pages <= $showitems ) ) {
 						$html .= ( $paged == $i ) ? '<li class="active"><span>' . $i . '</span>
-						</li>' : "<li><a href='" . get_pagenum_link( $i ) . "'>" . $i . '</a></li>';
+						</li>' : "<li><a href='" . $this->tssPaginationLink( $i ) . "'>" . $i . '</a></li>';
 					}
 				}
 
 				if ( $paged < $pages && $showitems < $pages ) {
-					$html .= '<li><a href="' . get_pagenum_link( $paged + 1 ) . "\"  aria-label='Next'><span class='hidden-xs'>Next </span>&rsaquo;</a></li>";
+					$html .= '<li><a href="' . $this->tssPaginationLink( $paged + 1 ) . "\"  aria-label='Next'><span class='hidden-xs'>Next </span>&rsaquo;</a></li>";
 				}
 
 				if ( $paged < $pages - 1 && $paged + $range - 1 < $pages && $showitems < $pages ) {
-					$html .= "<li><a href='" . get_pagenum_link( $pages ) . "' aria-label='Last'><span class='hidden-xs'>Last </span>&raquo;</a></li>";
+					$html .= "<li><a href='" . $this->tssPaginationLink( $pages ) . "' aria-label='Last'><span class='hidden-xs'>Last </span>&raquo;</a></li>";
 				}
 
 				$html .= '</ul>';

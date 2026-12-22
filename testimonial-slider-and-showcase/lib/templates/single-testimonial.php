@@ -26,13 +26,13 @@ while ( have_posts() ) :
 	$level       = [];
     if( $designation || $company || $location ) {
         if( $designation ) {
-            $level[] = "<span class='author-designation'>" . esc_html($designation) . '</span>';
+            $level[] = "<span class='author-designation'>" . TSSPro()->tssEscField( $designation ) . '</span>';
         }
         if( $company ) {
-            $level[]     = "<span class='item-company'>" . esc_html( $company ) . '</span>';
+            $level[]     = "<span class='item-company'>" . TSSPro()->tssEscField( $company ) . '</span>';
         }
         if( $location ) {
-            $level[] = "<span class='author-location'>" . esc_html($location) . '</span>';
+            $level[] = "<span class='author-location'>" . TSSPro()->tssEscField( $location ) . '</span>';
         }
     }
 	?>
@@ -80,7 +80,10 @@ while ( have_posts() ) :
 					</div>
                     <?php
                     if ( !empty( $video_url ) && isset($settings['field']) && in_array('video', $settings['field'])) {
-                         $video = apply_filters('the_content', TSSPro()->htmlKses($video_url, 'basic'));
+                         $video = wp_kses_post( TSSPro()->tssVideoEmbed( $video_url ) );
+                         if ( false !== strpos( $video, '<iframe' ) ) {
+                             $video = '<div class="video-testimonial-wrap">' . $video . '</div>'; // Keeps the player responsive.
+                         }
                          echo wp_kses_post( $video );
                     } ?>
 					<?php

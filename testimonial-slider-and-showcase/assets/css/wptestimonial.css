@@ -2609,10 +2609,10 @@
 	line-height: 1.72;
 	color: #3c4150;
 	margin: 0;
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 8;
-	overflow: hidden;
+	/*display: -webkit-box;*/
+	/*-webkit-box-orient: vertical;*/
+	/*-webkit-line-clamp: 8;*/
+	/*overflow: hidden;*/
 }
 
 .tss-wrapper .tss-layout2 .item-content p:last-child {
