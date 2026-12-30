@@ -227,6 +227,8 @@ if ( ! class_exists( 'TSSPreview' ) ) :
 				$parentClass = ( ! empty( $_REQUEST['tss_parent_class'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['tss_parent_class'] ) ) : null );
 
 				$args['post_status'] = 'publish';
+				// Match the front end, see TSSQueryArgs::getPostType().
+				$args['has_password'] = false;
 
 				if ( is_user_logged_in() && is_super_admin() ) {
 					$args['post_status'] = [ 'publish', 'private' ];

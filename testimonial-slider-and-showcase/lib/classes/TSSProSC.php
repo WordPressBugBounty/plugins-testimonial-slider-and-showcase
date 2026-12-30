@@ -245,6 +245,7 @@ if ( ! class_exists( 'TSSProSC' ) ) :
                                 'post_type'      => 'testimonial',
                                 'posts_per_page' => -1,
                                 'post_status'    => 'publish',
+                                'has_password'   => false,
                             ];
                             $query = new WP_Query($args);
                             $totalReviews = 0;

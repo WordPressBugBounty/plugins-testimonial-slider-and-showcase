@@ -65,6 +65,8 @@ if ( ! class_exists( 'TSSProLoadMoreResponse' ) ) :
 					$args                = [];
 					$args['post_type']   = [ TSSPro()->post_type ];
 					$args['post_status'] = TSSPro()->tssLoadMoreStatus();
+					// Same set as page 1, see TSSQueryArgs::getPostType().
+					$args['has_password'] = false;
 					// Common filter
 					/* post__in */
 					$post__in = ( isset( $scMeta['tss_post__in'][0] ) ? sanitize_text_field( $scMeta['tss_post__in'][0] ) : null );
@@ -377,6 +379,8 @@ if ( ! class_exists( 'TSSProLoadMoreResponse' ) ) :
 			$args                = [];
 			$args['post_type']   = [ TSSPro()->post_type ];
 			$args['post_status'] = TSSPro()->tssLoadMoreStatus();
+			// Same set as page 1, see TSSQueryArgs::getPostType().
+			$args['has_password'] = false;
 			// Common filter
 			/* post__in */
 			$post__in = ( ! empty( $scMeta['tss_post__in'] ) ? sanitize_text_field( implode( ', ', $scMeta['tss_post__in'] ) ) : null );

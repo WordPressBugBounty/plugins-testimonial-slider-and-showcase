@@ -61,6 +61,10 @@ if ( ! class_exists( 'TSSQueryArgs' ) ) :
 			// in the Elementor editor page 1 included drafts and later pages
 			// did not, so an item was skipped.
 			$this->args['post_status'] = TSSPro()->tssLoadMoreStatus();
+
+			// The cards print the title and meta fields, which core does not hide
+			// behind the post password, so protected testimonials are never listed.
+			$this->args['has_password'] = false;
 		}
 
 		/**

@@ -1,7 +1,7 @@
 === Testimonial - Testimonial Slider and Showcase Plugin ===
 Contributors: techlabpro1, mamunnu
 Donate link:
-Stable tag: 3.0.6
+Stable tag: 3.0.7
 Tags: testimonial, testimonial slider, testimonial showcase, customer review, star ratings
 Requires at least: 5.0
 Tested up to: 7.2
@@ -231,6 +231,12 @@ If you like The Post Grid Plugin, then consider checking out our other WordPress
 06. Styles
 
 == Changelog ==
+
+= 3.0.7 (December 30, 2026) =
+* Security: Password-protected testimonials no longer show their name, designation, company, location, image or social links to visitors who have not entered the password. They are left out of the shortcode, block, Elementor widgets, Load More and AJAX pagination.
+* Security: The single page of a password-protected testimonial shows only the password form until the correct password is entered.
+* Security: The browser title, RSS feed and link previews no longer show the name of a password-protected testimonial.
+* Fixed: The average rating of the Isotope rating filter no longer counts password-protected testimonials.
 
 = 3.0.6 (December 22, 2026) =
 * Security: Fixed an issue where a shortcode placed in the video field of a front-end submission could run when the testimonial was opened in the dashboard or displayed.

@@ -18,6 +18,18 @@ $field    = ( ! empty( $settings['field'] ) ? array_map( 'sanitize_text_field', 
 
 while ( have_posts() ) :
 	the_post();
+
+	// Core only hides the content behind the post password, not the title,
+	// image, meta fields or share links, so print nothing but the form.
+	if ( post_password_required() ) :
+		?>
+	<div id="content" class="rt-container rt-testimonial-detail-wrapper">
+		<?php echo get_the_password_form(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+	</div>
+		<?php
+		continue;
+	endif;
+
 	$designation = get_post_meta( get_the_ID(), 'tss_designation', true );
 	$company     = get_post_meta( get_the_ID(), 'tss_company', true );
 	$location    = get_post_meta( get_the_ID(), 'tss_location', true );

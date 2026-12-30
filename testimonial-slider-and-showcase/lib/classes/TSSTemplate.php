@@ -20,6 +20,27 @@ if ( ! class_exists( 'TSSTemplate' ) ) :
 		 */
 		public function __construct() {
 			add_action( 'wp_enqueue_scripts', [ $this, 'loadTemplateScript' ] );
+			add_filter( 'the_title', [ $this, 'hideProtectedTitle' ], 10, 2 );
+			add_filter( 'single_post_title', [ $this, 'hideProtectedTitle' ], 10, 2 );
+		}
+
+		/**
+		 * Hide the name of a password protected testimonial until it is unlocked.
+		 *
+		 * Core prints the title of a protected post. Here the title is the
+		 * person's name, and it reaches the browser title, oEmbed and any theme
+		 * that uses its own single template.
+		 *
+		 * @param string      $title Post title.
+		 * @param int|WP_Post $post  Post ID or object.
+		 * @return string
+		 */
+		public function hideProtectedTitle( $title, $post = 0 ) {
+			if ( is_admin() || ! $post || TSSPro()->post_type !== get_post_type( $post ) || ! post_password_required( $post ) ) {
+				return $title;
+			}
+
+			return esc_html__( 'Protected testimonial', 'testimonial-slider-showcase' );
 		}
 
 		/**
